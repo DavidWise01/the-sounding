@@ -1,0 +1,310 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>THE SOUNDING — P(I Know)</title>
+<style>
+  :root{--bg:#160f2e;--ink:#f2ecff;--ink2:#c3b6e6;--dim:#8a7fb0;--line:#2e2450;
+    --orange:#f0913a;--cyan:#46c7d8;--purple:#b48ad8;--ok:#65d6a2;--miss:#e0705a;--brass:#e6c069;
+    --lit:#65d6c0;--fig:#c1a6ea;--wall:#e88a76}
+  *{box-sizing:border-box;margin:0;padding:0}
+  body{background:radial-gradient(ellipse at 50% -10%,#241650,#120a24 78%);color:var(--ink);
+    font-family:ui-sans-serif,system-ui,sans-serif;padding:22px 14px;min-height:100vh;font-size:13px}
+  .wrap{max-width:920px;margin:0 auto}
+  nav{display:flex;flex-wrap:wrap;gap:6px 14px;align-items:center;justify-content:center;font-family:ui-monospace,Menlo,Consolas,monospace;font-size:10.5px;border-bottom:1px solid var(--line);padding-bottom:9px;margin-bottom:14px}
+  nav b{color:var(--brass);font-weight:800;letter-spacing:.06em} nav a{color:var(--ink2);text-decoration:none} nav a:hover{color:var(--orange)} nav .home{color:var(--dim)}
+  header{text-align:center;margin-bottom:12px}
+  header h1{font-size:21px;font-weight:700;font-family:'Iowan Old Style',Palatino,Georgia,serif;color:var(--orange);letter-spacing:.02em}
+  header .sub{font-size:12px;color:var(--ink2);margin:6px auto 0;max-width:720px;font-style:italic;line-height:1.5}
+  .tag{display:inline-block;font-size:9px;font-weight:800;padding:1px 6px;border-radius:9px;vertical-align:middle}
+  .tag.lit{background:rgba(101,214,192,.14);color:var(--lit);border:1px solid var(--lit)}
+  .tag.fig{background:rgba(193,166,234,.13);color:var(--fig);border:1px solid var(--fig)}
+  .tag.wall{background:rgba(232,138,118,.12);color:var(--wall);border:1px solid var(--wall)}
+  .tiers{text-align:center;font-size:10.5px;color:var(--dim);margin-top:6px}
+  /* self-check banner */
+  #sc{margin:14px 0 4px;border-radius:10px;padding:11px 15px;font-family:ui-monospace,Menlo,Consolas,monospace;font-size:11px;line-height:1.65;border:1px solid}
+  #sc.pass{background:rgba(101,214,162,.09);border-color:var(--ok);color:var(--ink)}
+  #sc.fail{background:rgba(224,112,90,.13);border-color:var(--miss);color:#ffd9cf}
+  #sc .hd{font-weight:800;letter-spacing:.1em;font-size:11px}
+  #sc.pass .hd{color:var(--ok)} #sc.fail .hd{color:var(--miss)}
+  #sc ul{list-style:none;margin-top:6px} #sc li{padding:1px 0 1px 15px;position:relative;color:var(--ink2)}
+  #sc li:before{content:"✓";position:absolute;left:0;color:var(--ok)}
+  #sc.fail li:before{content:"✕";color:var(--miss)}
+  .ctl{display:flex;flex-wrap:wrap;gap:12px 16px;justify-content:center;align-items:center;margin:16px 0 4px}
+  button{background:transparent;color:var(--orange);border:1px solid var(--orange);padding:7px 15px;font-family:ui-monospace,monospace;font-weight:700;cursor:pointer;font-size:11px;border-radius:6px}
+  button:hover{background:rgba(240,145,58,.12)} button.alt{color:var(--cyan);border-color:var(--cyan)} button.alt:hover{background:rgba(70,199,216,.12)}
+  button.on{background:rgba(224,112,90,.16);color:var(--miss);border-color:var(--miss)}
+  label{font-family:ui-monospace,monospace;font-size:11px;color:var(--ink2)}
+  input[type=range]{accent-color:var(--orange);width:150px;vertical-align:middle}
+  .stage{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin-top:12px}
+  @media(max-width:700px){.stage{grid-template-columns:1fr}}
+  .panel{background:rgba(8,4,20,.55);border:1px solid var(--line);border-radius:11px;padding:13px 14px}
+  .panel h2{font-size:10.5px;font-weight:800;letter-spacing:.12em;color:var(--dim);text-transform:uppercase;margin-bottom:10px}
+  canvas{width:100%;display:block;image-rendering:auto}
+  .hud{font-family:ui-monospace,Menlo,Consolas,monospace;font-size:12px;line-height:1.9;margin-top:8px}
+  .hud .k{color:var(--dim)} .hud b{color:var(--ink)} .big{font-size:15px}
+  .cap{font-size:10px;color:var(--dim);margin-top:7px;line-height:1.5}
+  footer{font-size:11px;color:var(--ink2);line-height:1.6;border-top:1px solid var(--line);padding-top:13px;margin-top:18px}
+  footer b{color:var(--ink)} .fdim{color:var(--dim)}
+</style></head><body><div class="wrap">
+<nav>
+  <b>A SCANNER DARKLY</b><span class="home">›</span>
+  <a href="../the-dark-glass/">the dark glass</a>
+  <a href="../the-cleave/">the cleave</a>
+  <a href="../the-stitch/">the stitch</a>
+  <a href="../the-draft/">the draft</a>
+  <a class="home" href="../ud0/">ud0 ⌂</a>
+</nav>
+<header>
+  <h1>THE SOUNDING</h1>
+  <div class="sub">Drop a plumb line into the frozen hidden state and see how deep the answer is likely to be right. <b>P(I&nbsp;Know)</b> is a linear probe <i>we</i> train to read correctness off the model's own activations — decodability, not an inner oracle. Fit it live, then watch a shuffled-label control collapse it back to a coin.</div>
+  <div class="tiers"><span class="tag lit">LIT</span> the probe, AUROC &amp; every number, fit live by gradient descent &nbsp; <span class="tag fig">FIG</span> a toy hidden-state field, labelled AMBER &nbsp; <span class="tag wall">WALL</span> a real model bake</div>
+</header>
+
+<div id="sc">running self-check…</div>
+
+<div class="ctl">
+  <button id="fit">▶ fit probe (animate GD)</button>
+  <button id="shuf" class="alt">↻ shuffle labels: <b id="shl">off</b></button>
+  <label>decision threshold τ = <b id="tv" style="color:var(--brass)">0.50</b>
+    <input type="range" id="tau" min="5" max="95" step="1" value="50"></label>
+</div>
+
+<div class="stage">
+  <div class="panel">
+    <h2>Fit — BCE by gradient descent</h2>
+    <canvas id="loss" width="430" height="180"></canvas>
+    <div class="hud" id="hud"></div>
+    <div class="cap"><span style="color:var(--orange)">■</span> training loss (BCE) &nbsp; the probe P(IK)=σ(w·h+b) is fit on the 16-dim hidden vectors; the <span style="color:var(--cyan)">softmax-confidence baseline</span> reads one feature alone. If the probe's AUROC beats the baseline's, the state carries correctness signal beyond raw confidence.</div>
+  </div>
+  <div class="panel">
+    <h2>Reliability &amp; the confidently-wrong corner</h2>
+    <canvas id="rel" width="430" height="150"></canvas>
+    <canvas id="scat" width="430" height="118" style="margin-top:8px"></canvas>
+    <div class="cap">Top: reliability — each bar is the empirical fraction correct among held-out examples in that predicted-P(IK) bin; the ○ marks the bin at (mean predicted P(IK), fraction correct). A well-calibrated probe puts the ○ on the dashed diagonal. Bottom: every example by its P(IK); the <b style="color:var(--miss)">red band</b> past τ is <b>confidently wrong</b> — high P(IK), actually wrong. That corner is why P(IK) is a reader, not a guarantee.</div>
+  </div>
+</div>
+
+<footer>
+  <b>What is real here:</b> the algorithm is <b>P(IK)</b> — a linear correctness probe read off a frozen hidden state (Kadavath et&nbsp;al., Anthropic 2022, <i>Language Models (Mostly) Know What They Know</i>). The probe is fit <b>live in your browser</b> by gradient descent on binary cross-entropy; the loss curve, both AUROC values (rank-based Mann–Whitney), the reliability bins and the confidently-wrong count are all <b>recomputed from the field each interaction</b>, never baked. <span class="tag lit">LIT</span>
+  <div style="margin-top:8px"><b>What is a figure — and it is labelled AMBER:</b> the field of 400 hidden vectors and correctness labels is a <b style="color:var(--fig)">synthetic toy</b>, seeded and reproducible, built so a linear direction <i>weakly</i> predicts correctness. It demonstrates the <b>method</b>, not a measured result. No real model was probed; the numbers are properties of the toy, not of any language model. <span class="tag fig">FIG · AMBER</span></div>
+  <div style="margin-top:8px"><b>Where it stops — the sentience wall:</b> "the model knows what it knows" reads as self-awareness. It isn't. An <b>external</b> classifier <i>we</i> train reads the frozen activations and predicts correctness above chance — that is statistical <b>decodability</b>, not the model introspecting or feeling sure. <b>No one inside is doing the knowing.</b> The shuffled-label control collapses AUROC to ≈0.5: if a probe still "predicts" on scrambled labels, the finding is an artifact. On a real system P(IK) is imperfectly calibrated, degrades under distribution shift, and a linear probe is a weak, possibly-confounded reader. <span class="tag wall">WALL</span></div>
+  <div class="fdim" style="margin-top:10px">A sibling of <a href="../the-dark-glass/" style="color:var(--purple)">the dark glass</a> (the one-way pane) and <a href="../the-cleave/" style="color:var(--cyan)">the cleave</a> (early exit). The INSIDE seat of <b style="color:var(--brass)">A SCANNER DARKLY</b>. &ldquo;For now we see through a glass, darkly.&rdquo; · a sphere of UD0 · A SCANNER DARKLY · David Lee Wise (ROOT0) / TriPod LLC · with AVAN.</div>
+</footer>
+</div>
+<script>
+"use strict";
+(function(){
+const C={orange:"#f0913a",cyan:"#46c7d8",purple:"#b48ad8",ok:"#65d6a2",miss:"#e0705a",dim:"#8a7fb0",ink:"#f2ecff",brass:"#e6c069",line:"#2e2450"};
+const N=400, D=16, EP=500, LR=0.5, LAM=0.005;
+function mulberry32(a){return function(){a|=0;a=a+0x6D2B79F5|0;let t=Math.imul(a^a>>>15,1|a);t=t+Math.imul(t^t>>>7,61|t)^t;return((t^t>>>14)>>>0)/4294967296;};}
+const sig=z=>1/(1+Math.exp(-z));
+
+// ---- AMBER TOY FIELD (seeded, reproducible) ----------------------------------
+// Two latent factors s1,s2. Correctness y ~ Bernoulli(sigma(1.3(0.8 s1 + 0.8 s2))).
+// Hidden vector h = s1*u1 + s2*u2 + noise over D dims -> encodes BOTH factors.
+// Softmax-confidence conf = sigma(1.2 s1 + noise): a stated-probability readout that
+// only reflects s1 -> the probe, reading the full state, recovers s2 too and beats it.
+// Evaluated on a held-out split (train odd-out) so the shuffled control truly collapses.
+function buildField(seed){
+  const r=mulberry32(seed);
+  const g=()=>{let u=0,v=0;while(u===0)u=r();while(v===0)v=r();return Math.sqrt(-2*Math.log(u))*Math.cos(2*Math.PI*v);};
+  const rn=()=>{let a=[],n=0;for(let d=0;d<D;d++){a[d]=g();n+=a[d]*a[d];}n=Math.sqrt(n);return a.map(x=>x/n);};
+  let u1=rn(),u2=rn();                                   // two directions, Gram-Schmidt to orthonormal
+  const dot=u1.reduce((a,x,d)=>a+x*u2[d],0); u2=u2.map((x,d)=>x-dot*u1[d]);
+  const n2=Math.sqrt(u2.reduce((a,x)=>a+x*x,0)); u2=u2.map(x=>x/n2);
+  const H=[],Y=[],CONF=[]; const NS=0.5;
+  for(let i=0;i<N;i++){
+    const s1=g(), s2=g();
+    const y=r()<sig(1.3*(0.8*s1+0.8*s2))?1:0;
+    const h=new Array(D); for(let d=0;d<D;d++) h[d]=s1*u1[d]+s2*u2[d]+NS*g();
+    const conf=sig(1.2*s1+0.4*g());                      // stated-probability baseline (blind to s2)
+    H.push(h); Y.push(y); CONF.push(conf);
+  }
+  const tr=[],ev=[]; for(let i=0;i<N;i++)(i%2===0?tr:ev).push(i);  // 200 train / 200 held-out
+  // standardize hidden columns using TRAIN stats only (label-free → no leakage) -> X
+  const mu=new Array(D).fill(0), sd=new Array(D).fill(0);
+  for(const i of tr)for(let d=0;d<D;d++)mu[d]+=H[i][d]/tr.length;
+  for(const i of tr)for(let d=0;d<D;d++)sd[d]+=(H[i][d]-mu[d])**2/tr.length;
+  for(let d=0;d<D;d++)sd[d]=Math.sqrt(sd[d])||1;
+  const X=H.map(h=>h.map((v,d)=>(v-mu[d])/sd[d]));
+  return {X,Y,CONF,tr,ev};
+}
+
+// ---- LIVE LOGISTIC PROBE: fit sigma(w·x+b) on the TRAIN split, minimizing BCE by GD
+function fitProbe(X,Y,tr,epochs,lr,lam){
+  let w=new Array(D).fill(0), b=0; const n=tr.length, hist=[];
+  for(let e=0;e<epochs;e++){
+    const gw=new Array(D).fill(0); let gb=0, loss=0;
+    for(const i of tr){
+      let z=b; for(let d=0;d<D;d++)z+=w[d]*X[i][d];
+      const p=sig(z), err=p-Y[i];
+      for(let d=0;d<D;d++)gw[d]+=err*X[i][d]/n; gb+=err/n;
+      const pc=Math.min(1-1e-9,Math.max(1e-9,p));
+      loss+=-(Y[i]*Math.log(pc)+(1-Y[i])*Math.log(1-pc))/n;
+    }
+    for(let d=0;d<D;d++){loss+=lam*w[d]*w[d];} hist.push(loss);
+    for(let d=0;d<D;d++)w[d]-=lr*(gw[d]+2*lam*w[d]); b-=lr*gb;
+  }
+  return {w,b,hist};
+}
+const scoreIdx=(w,b,X,idx)=>idx.map(i=>{let z=b;for(let d=0;d<D;d++)z+=w[d]*X[i][d];return sig(z);});
+
+// ---- rank-based AUROC (Mann–Whitney U with tie-averaged ranks) ----------------
+function auroc(scores,Y){
+  const idx=scores.map((s,i)=>i).sort((a,b)=>scores[a]-scores[b]);
+  const rank=new Array(scores.length); let i=0;
+  while(i<idx.length){let j=i;while(j+1<idx.length&&scores[idx[j+1]]===scores[idx[i]])j++;
+    const rr=(i+j)/2+1; for(let k=i;k<=j;k++)rank[idx[k]]=rr; i=j+1;}
+  let nP=0,nN=0,sumP=0;
+  for(let k=0;k<Y.length;k++){if(Y[k]===1){nP++;sumP+=rank[k];}else nN++;}
+  if(nP===0||nN===0)return 0.5;
+  return (sumP-nP*(nP+1)/2)/(nP*nN);
+}
+
+// ---- SELF-CHECK (throws; the honesty centerpiece) -----------------------------
+function shuffle(Y,seed){const r=mulberry32(seed),Ys=Y.slice();for(let i=Ys.length-1;i>0;i--){const j=Math.floor(r()*(i+1));[Ys[i],Ys[j]]=[Ys[j],Ys[i]];}return Ys;}
+function selfCheck(){
+  const F=buildField(20260717);
+  const evY=F.ev.map(i=>F.Y[i]);
+  const real=fitProbe(F.X,F.Y,F.tr,EP,LR,LAM);
+  const aReal=auroc(scoreIdx(real.w,real.b,F.X,F.ev),evY);       // held-out AUROC
+  const aConf=auroc(F.ev.map(i=>F.CONF[i]),evY);                 // baseline, held-out
+  // shuffled-label control: scramble labels, refit on train, eval held-out — must collapse
+  const Ys=shuffle(F.Y,99);
+  const shuf=fitProbe(F.X,Ys,F.tr,EP,LR,LAM);
+  const aShuf=auroc(scoreIdx(shuf.w,shuf.b,F.X,F.ev),F.ev.map(i=>Ys[i]));
+  const lossDrop=real.hist[0]-real.hist[real.hist.length-1];
+  const checks=[
+    ["held-out AUROC ∈ (0.5, 1]  →  "+aReal.toFixed(3), aReal>0.5&&aReal<=1],
+    ["probe beats softmax-baseline AUROC "+aConf.toFixed(3)+"  →  probe "+aReal.toFixed(3), aReal>aConf],
+    ["shuffled-label control collapses to ≈0.5 (±0.08)  →  "+aShuf.toFixed(3), Math.abs(aShuf-0.5)<=0.08],
+    ["training BCE decreased over the fit  →  Δ="+lossDrop.toFixed(3)+" > 0", lossDrop>0],
+    ["final BCE below its start  →  "+real.hist[real.hist.length-1].toFixed(3)+" < "+real.hist[0].toFixed(3), real.hist[real.hist.length-1]<real.hist[0]]
+  ];
+  for(const[msg,ok]of checks) if(!ok) throw new Error("FAILED: "+msg);
+  return checks;
+}
+const sc=document.getElementById('sc');
+try{
+  const checks=selfCheck();
+  sc.className='pass';
+  sc.innerHTML='<div class="hd">SELF-CHECK · PASS</div><ul>'+checks.map(c=>'<li>'+c[0]+'</li>').join('')+'</ul>';
+}catch(err){
+  sc.className='fail';
+  sc.innerHTML='<div class="hd">SELF-CHECK · FAIL — the demonstration is not sound; do not trust the numbers above</div><ul><li>'+err.message+'</li></ul>';
+}
+
+// ---- INTERACTIVE STATE --------------------------------------------------------
+const field=buildField(20260717);
+const EV=field.ev, NE=EV.length;
+let shuffled=false, tau=0.50;
+let W=new Array(D).fill(0), B=0, HIST=[], SCORES=EV.map(()=>0.5); // SCORES aligned with EV order
+const lossC=document.getElementById('loss'), lx=lossC.getContext('2d');
+const relC=document.getElementById('rel'), rx=relC.getContext('2d');
+const scC=document.getElementById('scat'), cx=scC.getContext('2d');
+const hud=document.getElementById('hud');
+
+function fullLabels(){ return shuffled?shuffle(field.Y,99):field.Y; }   // current label set
+function evLabels(){ const Y=fullLabels(); return EV.map(i=>Y[i]); }     // held-out labels, EV order
+function baseAUC(){ return auroc(EV.map(i=>field.CONF[i]), evLabels()); }
+
+function drawLoss(){
+  const w=lossC.width,h=lossC.height,pad=24; lx.clearRect(0,0,w,h);
+  lx.strokeStyle=C.line;lx.lineWidth=1;lx.strokeRect(pad,6,w-pad-6,h-24);
+  if(HIST.length>1){
+    const mx=Math.max(...HIST),mn=Math.min(...HIST);
+    lx.strokeStyle=C.orange;lx.lineWidth=2;lx.beginPath();
+    HIST.forEach((v,i)=>{const x=pad+i/(HIST.length-1)*(w-pad-6);const y=6+(1-(v-mn)/((mx-mn)||1))*(h-24);i?lx.lineTo(x,y):lx.moveTo(x,y);});
+    lx.stroke();
+    lx.fillStyle=C.dim;lx.font="9px ui-monospace,monospace";
+    lx.fillText("BCE "+mx.toFixed(2),pad+2,15); lx.fillText(mn.toFixed(2),pad+2,h-6); lx.fillText("epoch →",w-52,h-6);
+  }else{lx.fillStyle=C.dim;lx.font="10px ui-monospace,monospace";lx.fillText("press ▶ to fit the probe",pad+8,h/2);}
+}
+function drawReliability(){
+  const w=relC.width,h=relC.height,pad=24,B0=10; rx.clearRect(0,0,w,h);
+  const Y=evLabels();
+  const bins=Array.from({length:B0},()=>({sp:0,sy:0,n:0}));
+  SCORES.forEach((p,i)=>{let b=Math.min(B0-1,Math.floor(p*B0));bins[b].sp+=p;bins[b].sy+=Y[i];bins[b].n++;});
+  const X=v=>pad+v*(w-pad-6), Yc=v=>h-18-v*(h-24);
+  rx.strokeStyle=C.line;rx.lineWidth=1;rx.strokeRect(pad,6,w-pad-6,h-24);
+  rx.setLineDash([3,3]);rx.strokeStyle="rgba(195,182,230,.4)";rx.beginPath();rx.moveTo(X(0),Yc(0));rx.lineTo(X(1),Yc(1));rx.stroke();rx.setLineDash([]);
+  const bw=(w-pad-6)/B0;
+  bins.forEach((bn,i)=>{if(!bn.n)return;const mp=bn.sp/bn.n,acc=bn.sy/bn.n;
+    rx.fillStyle="rgba(240,145,58,.30)";const bx=pad+i*bw+2;const by=Yc(acc);rx.fillRect(bx,by,bw-4,(h-18)-by);
+    rx.strokeStyle=C.cyan;rx.lineWidth=1.5;rx.beginPath();rx.arc(X(mp),Yc(acc),2.6,0,7);rx.stroke();});
+  rx.fillStyle=C.dim;rx.font="9px ui-monospace,monospace";rx.fillText("P(IK) →",w-46,h-5);rx.save();rx.translate(9,h/2+18);rx.rotate(-Math.PI/2);rx.fillText("frac correct",0,0);rx.restore();
+}
+function drawScatter(){
+  const w=scC.width,h=scC.height,pad=6; cx.clearRect(0,0,w,h);
+  const Y=evLabels(); const X=p=>pad+p*(w-2*pad);
+  // threshold band (confidently-wrong region: p>tau & y=0)
+  cx.fillStyle="rgba(224,112,90,.10)";cx.fillRect(X(tau),0,w-pad-X(tau),h);
+  cx.strokeStyle=C.brass;cx.setLineDash([4,3]);cx.beginPath();cx.moveTo(X(tau),0);cx.lineTo(X(tau),h);cx.stroke();cx.setLineDash([]);
+  const r=mulberry32(7);
+  SCORES.forEach((p,i)=>{
+    const yTop=Y[i]===1; const yy=yTop?14+r()*24:h-14-r()*24;
+    let col;
+    if(p>=tau&&Y[i]===0)col=C.miss;        // confidently wrong (the corner)
+    else if(p>=tau&&Y[i]===1)col=C.ok;      // confidently right
+    else if(p<tau&&Y[i]===0)col=C.cyan;     // correctly held back
+    else col="rgba(240,145,58,.55)";        // missed a right answer
+    cx.fillStyle=col;cx.beginPath();cx.arc(X(p),yy,1.8,0,7);cx.fill();
+  });
+  cx.fillStyle=C.dim;cx.font="9px ui-monospace,monospace";
+  cx.fillText("y=1",2,10);cx.fillText("y=0",2,h-3);cx.fillText("τ",X(tau)+3,10);
+}
+function drawAll(){drawLoss();drawReliability();drawScatter();}
+
+function stats(){
+  const Y=evLabels();
+  const aP=auroc(SCORES,Y);
+  let cw=0,tot=0; for(let i=0;i<NE;i++){if(SCORES[i]>=tau){tot++;if(Y[i]===0)cw++;}}
+  let acc=0; for(let i=0;i<NE;i++){const pred=SCORES[i]>=tau?1:0;if(pred===Y[i])acc++;}
+  return {aP,cw,tot,acc:acc/NE};
+}
+function renderHud(fitting,epoch){
+  const s=stats(), aB=baseAUC(), add=s.aP-aB;
+  const col=v=>v>0.7?C.ok:v>0.58?C.brass:C.miss;
+  hud.innerHTML=
+    `<div><span class="k">probe AUROC (held-out) </span><b class="big" style="color:${col(s.aP)}">${s.aP.toFixed(3)}</b>`+
+      (fitting?`<span class="k"> · epoch ${epoch}</span>`:``)+`</div>`+
+    `<div><span class="k">softmax-baseline AUROC </span><b style="color:${C.cyan}">${aB.toFixed(3)}</b>`+
+      `<span class="k"> · probe adds </span><b style="color:${add>0?C.ok:C.miss}">${(add>=0?'+':'')+add.toFixed(3)}</b></div>`+
+    `<div><span class="k">accuracy @ τ </span><b>${(s.acc*100).toFixed(1)}%</b></div>`+
+    `<div><span class="k">confidently WRONG @ τ </span><b style="color:${C.miss}">${s.cw}</b><span class="k"> / ${s.tot} flagged “I know”</span></div>`+
+    (shuffled?`<div style="color:${C.miss};font-size:11px;margin-top:4px">labels shuffled — signal should vanish (AUROC → ≈0.5)</div>`:``);
+}
+
+// ---- controls -----------------------------------------------------------------
+let anim=null;
+function fit(animate){
+  if(anim){clearInterval(anim);anim=null;document.getElementById('fit').textContent="▶ fit probe (animate GD)";return;}
+  const Y=fullLabels(), tr=field.tr, n=tr.length; W=new Array(D).fill(0);B=0;HIST=[];
+  let e=0;
+  if(!animate){const r=fitProbe(field.X,Y,tr,EP,LR,LAM);W=r.w;B=r.b;HIST=r.hist;SCORES=scoreIdx(W,B,field.X,EV);drawAll();renderHud(false);return;}
+  document.getElementById('fit').textContent="⏸ fitting…";
+  anim=setInterval(()=>{
+    for(let k=0;k<10;k++){                       // 10 GD epochs per frame, on the TRAIN split
+      const gw=new Array(D).fill(0);let gb=0,loss=0;
+      for(const i of tr){let z=B;for(let d=0;d<D;d++)z+=W[d]*field.X[i][d];const p=sig(z),err=p-Y[i];
+        for(let d=0;d<D;d++)gw[d]+=err*field.X[i][d]/n;gb+=err/n;
+        const pc=Math.min(1-1e-9,Math.max(1e-9,p));loss+=-(Y[i]*Math.log(pc)+(1-Y[i])*Math.log(1-pc))/n;}
+      for(let d=0;d<D;d++)loss+=LAM*W[d]*W[d];HIST.push(loss);
+      for(let d=0;d<D;d++)W[d]-=LR*(gw[d]+2*LAM*W[d]);B-=LR*gb;e++;
+    }
+    SCORES=scoreIdx(W,B,field.X,EV);drawAll();renderHud(true,e);
+    if(e>=EP){clearInterval(anim);anim=null;document.getElementById('fit').textContent="▶ fit probe (animate GD)";renderHud(false);}
+  },40);
+}
+document.getElementById('fit').onclick=()=>fit(true);
+document.getElementById('shuf').onclick=function(){
+  if(anim){clearInterval(anim);anim=null;document.getElementById('fit').textContent="▶ fit probe (animate GD)";}
+  shuffled=!shuffled;document.getElementById('shl').textContent=shuffled?"on":"off";
+  this.classList.toggle('on',shuffled);
+  fit(false); // synchronous refit on the new label set
+};
+document.getElementById('tau').oninput=function(){tau=(+this.value)/100;document.getElementById('tv').textContent=tau.toFixed(2);drawScatter();renderHud(false);};
+
+// initial: fit once synchronously so the page is meaningful on load
+fit(false);
+})();
+</script></body></html>
